@@ -2,7 +2,7 @@
 /**
  * URL Coupons for WooCommerce - Core Class.
  *
- * @version 1.8.4
+ * @version 1.9.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -21,6 +21,33 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 		 * @since   1.7.7
 		 */
 		public $priority;
+
+		/**
+		 * Is a coupon of a link being applied right now?
+		 *
+		 * @since 1.9.0
+		 *
+		 * @var bool
+		 */
+		public $is_applying = false;
+
+		/**
+		 * Was the link of this page load handled already?
+		 *
+		 * @since 1.9.0
+		 *
+		 * @var bool
+		 */
+		public $is_processed = false;
+
+		/**
+		 * How many coupons of the same link are still to be finished.
+		 *
+		 * @since 1.9.0
+		 *
+		 * @var int
+		 */
+		public $pending_coupons = 0;
 
 		/**
 		 * Constructor.
@@ -67,7 +94,13 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 				// Force coupon redirect.
 				if ( 'yes' === get_option( 'alg_wc_url_coupons_add_to_cart_action_force_coupon_redirect', 'no' ) ) {
 					add_filter( 'woocommerce_add_to_cart_redirect', array( $this, 'add_to_cart_action_force_coupon_redirect' ), PHP_INT_MAX, 2 );
+				} else {
+					// The coupon must not get lost when WooCommerce redirects after adding the product.
+					add_filter( 'woocommerce_add_to_cart_redirect', array( $this, 'keep_coupon_on_add_to_cart_redirect' ), PHP_INT_MAX );
 				}
+				// Coupons that wait until the cart meets their conditions.
+				add_action( 'woocommerce_add_to_cart', array( $this, 'apply_held_coupons' ), PHP_INT_MAX );
+				add_action( 'woocommerce_after_cart_item_quantity_update', array( $this, 'apply_held_coupons' ), PHP_INT_MAX );
 				// WP Rocket: Disable empty cart caching.
 				if ( 'yes' === get_option( 'alg_wc_url_coupons_wp_rocket_disable_cache_wc_empty_cart', 'no' ) ) {
 					add_filter( 'rocket_cache_wc_empty_cart', '__return_false', PHP_INT_MAX );
@@ -126,24 +159,28 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 		/**
 		 * payment_request_product_data.
 		 *
-		 * @version 1.6.2
+		 * @version 1.9.0
 		 * @since   1.6.2
 		 *
 		 * @see     https://github.com/woocommerce/woocommerce-gateway-stripe/blob/5.8.1/includes/payment-methods/class-wc-stripe-payment-request.php#L451
 		 * @see     https://github.com/Automattic/woocommerce-payments/blob/3.4.0/includes/class-wc-payments-payment-request-button-handler.php#L289
 		 */
 		function payment_request_product_data( $data, $product ) {
-			if ( ! empty( $data['total']['amount'] ) && $data['total']['amount'] > 0 ) {
+			if ( ! empty( $data['total']['amount'] ) && $data['total']['amount'] > 0 && $this->is_cart_ready() ) {
 				$applied_coupons = WC()->cart->get_applied_coupons();
 				if ( ! empty( $applied_coupons ) ) {
-					$total_discounts = 0;
+					// The amount is in the smallest unit of the currency, i.e. in cents, except for currencies that have none.
+					$currencies_without_cents = array( 'BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF' );
+					$multiplier               = ( in_array( get_woocommerce_currency(), $currencies_without_cents, true ) ? 1 : 100 );
+					$total_discounts          = 0;
 					foreach ( $applied_coupons as $coupon_code ) {
 						$coupon = new WC_Coupon( $coupon_code );
 						if ( $coupon && $coupon->is_valid_for_product( $product ) ) {
-							$total_discounts += $coupon->get_discount_amount( $product->get_price() * 100 );
+							$total_discounts += $coupon->get_discount_amount( (float) $product->get_price() ) * $multiplier;
 						}
 					}
-					if ( 0 != $total_discounts ) {
+					$total_discounts = min( (int) round( $total_discounts ), $data['total']['amount'] );
+					if ( 0 !== $total_discounts ) {
 						$data['total']['amount'] -= $total_discounts;
 						$data['displayItems'][]   = array(
 							'label'  => esc_html(
@@ -162,14 +199,44 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 		/**
 		 * save_empty_cart_coupons.
 		 *
-		 * @version 1.6.4
+		 * @version 1.9.0
 		 * @since   1.6.1
 		 *
 		 * @todo    [next] (dev) merge this with `WC()->session->set( 'alg_wc_url_coupons', ... )`?
 		 */
 		function save_empty_cart_coupons( $clear_persistent_cart ) {
+			if ( 'yes' === get_option( 'alg_wc_url_coupons_save_empty_cart_skip_orders', 'no' ) && $this->is_cart_emptied_by_order() ) {
+				return;
+			}
 			$coupons = alg_wc_url_coupons_data_storage_get( 'alg_wc_url_coupons_empty_cart', array() );
 			alg_wc_url_coupons_data_storage_set( 'alg_wc_url_coupons_empty_cart', array_unique( array_merge( $coupons, WC()->cart->applied_coupons ) ) );
+		}
+
+		/**
+		 * Is the cart being emptied because the order was placed?
+		 *
+		 * @version 1.9.0
+		 * @since   1.9.0
+		 *
+		 * @return bool
+		 */
+		function is_cart_emptied_by_order() {
+			if (
+				did_action( 'woocommerce_checkout_order_processed' ) ||
+				did_action( 'woocommerce_store_api_checkout_order_processed' ) ||
+				did_action( 'woocommerce_payment_complete' )
+			) {
+				return true;
+			}
+			// "Order received" page.
+			global $wp;
+			if ( ! empty( $wp->query_vars['order-received'] ) ) {
+				return true;
+			}
+			// The customer came back from the page of a payment provider.
+			$order_id = ( isset( WC()->session ) ? absint( WC()->session->get( 'order_awaiting_payment' ) ) : 0 );
+			$order    = ( $order_id ? wc_get_order( $order_id ) : false );
+			return ( $order && $order->has_status( array( 'processing', 'completed', 'on-hold' ) ) );
 		}
 
 		/**
@@ -186,7 +253,7 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 			if ( ! empty( $coupons ) ) {
 				alg_wc_url_coupons_data_storage_set( 'alg_wc_url_coupons_empty_cart', null );
 				foreach ( $coupons as $coupon ) {
-					WC()->cart->add_discount( $coupon );
+					WC()->cart->apply_coupon( $coupon );
 				}
 			}
 		}
@@ -223,18 +290,18 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 		/**
 		 * apply_delayed_coupon.
 		 *
-		 * @version 1.6.6
+		 * @version 1.9.0
 		 * @since   1.5.0
 		 *
-		 * @todo    [now] (dev) `$skip_coupons`: `fixed_cart` type?
-		 * @todo    [next] (dev) `$skip_coupons`: `percent` type?
-		 * @todo    [maybe] (dev) `$skip_coupons`: `$coupon->is_valid_for_product()`: 2nd param?
-		 * @todo    [now] (dev) `$skip_coupons`: `$coupon->is_valid_for_cart()`?
+		 * @todo    [now] (dev) `$left_coupons`: `fixed_cart` type?
+		 * @todo    [next] (dev) `$left_coupons`: `percent` type?
+		 * @todo    [maybe] (dev) `$left_coupons`: `$coupon->is_valid_for_product()`: 2nd param?
+		 * @todo    [now] (dev) `$left_coupons`: `$coupon->is_valid_for_cart()`?
 		 */
 		function apply_delayed_coupon( $cart_item_key, $product_id, $quantity, $variation_id, $variation, $cart_item_data ) {
 			$coupons = alg_wc_url_coupons_data_storage_get( 'alg_wc_url_coupons', array() );
 			if ( ! empty( $coupons ) ) {
-				$skip_coupons = array();
+				$left_coupons = array();
 				$key          = get_option( 'alg_wc_url_coupons_key', 'alg_apply_coupon' );
 				foreach ( $coupons as $coupon_code ) {
 					if (
@@ -243,18 +310,111 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 						( $coupon_id = wc_get_coupon_id_by_code( $coupon_code ) ) && ( $coupon = new WC_Coupon( $coupon_id ) ) &&
 						$coupon->is_type( 'fixed_product' ) && ! $coupon->is_valid_for_product( $product )
 					) {
-						$skip_coupons[] = $coupon_code;
-					} else {
-						$result = $this->apply_coupon( $coupon_code, $key );
-						if ( true === $result ) {
-							alg_wc_url_coupons_data_storage_set( 'alg_wc_url_coupons', null );
-						}
+						$left_coupons[] = $coupon_code;
+					} elseif ( true !== $this->apply_coupon( $coupon_code, $key ) && $this->is_coupon_usable( $coupon_code ) && ! WC()->cart->has_discount( $coupon_code ) ) {
+						$this->hold_coupon( $coupon_code ); // It does not fit the cart yet. The customer saw the reason once.
 					}
 				}
-				if ( ! empty( $skip_coupons ) ) {
-					alg_wc_url_coupons_data_storage_set( 'alg_wc_url_coupons', $skip_coupons );
-				}
+				alg_wc_url_coupons_data_storage_set( 'alg_wc_url_coupons', ( ! empty( $left_coupons ) ? $left_coupons : null ) );
 			}
+		}
+
+		/**
+		 * Is there a cart to work with? There is none in the admin, in the REST API and in cron jobs.
+		 *
+		 * @version 1.9.0
+		 * @since   1.9.0
+		 *
+		 * @return bool
+		 */
+		function is_cart_ready() {
+			return ( function_exists( 'WC' ) && isset( WC()->cart ) && is_a( WC()->cart, 'WC_Cart' ) );
+		}
+
+		/**
+		 * Can the coupon be used at all? I.e. it exists, is not expired, and is not used up.
+		 *
+		 * @version 1.9.0
+		 * @since   1.9.0
+		 *
+		 * @param string $coupon_code Coupon code.
+		 *
+		 * @return bool
+		 */
+		function is_coupon_usable( $coupon_code ) {
+			$coupon_id = wc_get_coupon_id_by_code( $coupon_code );
+			$coupon    = ( $coupon_id ? new WC_Coupon( $coupon_id ) : false );
+			if ( ! $coupon || ! wc_coupons_enabled() ) {
+				return false;
+			}
+			if ( $coupon->get_date_expires() && time() > $coupon->get_date_expires()->getTimestamp() ) {
+				return false;
+			}
+			if ( $coupon->get_usage_limit() > 0 && $coupon->get_usage_count() >= $coupon->get_usage_limit() ) {
+				return false;
+			}
+			return true;
+		}
+
+		/**
+		 * Would WooCommerce accept the coupon for the cart as it is now?
+		 *
+		 * @version 1.9.0
+		 * @since   1.9.0
+		 *
+		 * @param string $coupon_code Coupon code.
+		 *
+		 * @return bool
+		 */
+		function is_coupon_valid_for_cart( $coupon_code ) {
+			WC()->cart->calculate_totals(); // The minimum spend is checked against the totals.
+			$discounts = new WC_Discounts( WC()->cart );
+			return ( true === $discounts->is_coupon_valid( new WC_Coupon( $coupon_code ) ) );
+		}
+
+		/**
+		 * Keep the coupon until the cart meets its conditions.
+		 *
+		 * @version 1.9.0
+		 * @since   1.9.0
+		 *
+		 * @param string $coupon_code Coupon code.
+		 */
+		function hold_coupon( $coupon_code ) {
+			$coupons   = alg_wc_url_coupons_data_storage_get( 'alg_wc_url_coupons_held', array() );
+			$coupons[] = wc_format_coupon_code( $coupon_code );
+			alg_wc_url_coupons_data_storage_set( 'alg_wc_url_coupons_held', array_values( array_unique( $coupons ) ) );
+		}
+
+		/**
+		 * Apply the coupons that wait, if the cart now meets their conditions. The others keep waiting, without a message.
+		 *
+		 * @version 1.9.0
+		 * @since   1.9.0
+		 */
+		function apply_held_coupons() {
+			static $is_running = false;
+			if ( $is_running || ! $this->is_cart_ready() ) {
+				return;
+			}
+			$coupons = alg_wc_url_coupons_data_storage_get( 'alg_wc_url_coupons_held', array() );
+			if ( empty( $coupons ) ) {
+				return;
+			}
+			$is_running   = true;
+			$left_coupons = array();
+			foreach ( $coupons as $coupon_code ) {
+				if ( ! $this->is_coupon_usable( $coupon_code ) || WC()->cart->has_discount( $coupon_code ) ) {
+					continue;
+				}
+				if ( ! $this->is_coupon_valid_for_cart( $coupon_code ) ) {
+					$left_coupons[] = $coupon_code;
+					continue;
+				}
+				$this->apply_coupon( $coupon_code, get_option( 'alg_wc_url_coupons_key', 'alg_apply_coupon' ) );
+			}
+			alg_wc_url_coupons_data_storage_set( 'alg_wc_url_coupons_held', ( ! empty( $left_coupons ) ? $left_coupons : null ) );
+			$is_running = false;
 		}
 
 		/**
@@ -263,7 +423,7 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 		 * @return bool Whether the condition to hide coupons is met.
 		 *
 		 * @since 1.6.7
-		 * @version 1.6.7
+		 * @version 1.9.0
 		 */
 		function is_hide_condition_met() {
 			// Get the hide condition from the plugin settings.
@@ -272,19 +432,12 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 			// Check if the hide condition is 'always'.
 			if ( 'always' === $hide_condition ) {
 				return true;
-			} elseif ( 'url' === $hide_condition ) {
-				// Get the applied coupon codes from the data storage.
+			} elseif ( 'url' === $hide_condition && $this->is_cart_ready() ) {
+				// Only hide the coupon field if a coupon applied via URL is still in the cart.
 				$applied_coupons = alg_wc_url_coupons_data_storage_get( 'alg_wc_url_coupons_applied_coupons', array() );
-				// Check if there are any applied coupons.
-				if ( ! empty( $applied_coupons ) ) {
-					// Get the last applied coupon.
-					$last_applied_coupon = end( $applied_coupons );
-					// Check if the last applied coupon is still in the cart.
-					$coupon_is_valid = in_array( $last_applied_coupon, WC()->cart->get_applied_coupons() );
-					// Only hide the coupon field if the coupon is still valid.
-					if ( $coupon_is_valid ) {
-						return true;
-					}
+				$applied_coupons = array_map( 'wc_format_coupon_code', $applied_coupons );
+				if ( array_intersect( $applied_coupons, WC()->cart->get_applied_coupons() ) ) {
+					return true;
 				}
 			}
 
@@ -298,11 +451,12 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 		 * @param string $coupon_code The code of the applied coupon.
 		 *
 		 * @since 1.6.7
-		 * @version 1.6.7
+		 * @version 1.9.0
 		 */
 		function save_applied_coupon( $coupon_code ) {
+			$coupon_code     = wc_format_coupon_code( $coupon_code ); // The same way as in the cart, e.g. in lower case.
 			$applied_coupons = alg_wc_url_coupons_data_storage_get( 'alg_wc_url_coupons_applied_coupons', array() );
-			if ( ! in_array( $coupon_code, $applied_coupons ) ) {
+			if ( ! in_array( $coupon_code, $applied_coupons, true ) ) {
 				$applied_coupons[] = $coupon_code;
 				// Set the applied coupons data to the data storage.
 				alg_wc_url_coupons_data_storage_set( 'alg_wc_url_coupons_applied_coupons', $applied_coupons );
@@ -315,14 +469,14 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 		 * @param string $removed_coupon_code The code of the removed coupon.
 		 *
 		 * @since   1.6.7
-		 * @version 1.6.7
+		 * @version 1.9.0
 		 */
 		function remove_coupon( $removed_coupon_code ) {
 			$applied_coupons = alg_wc_url_coupons_data_storage_get( 'alg_wc_url_coupons_applied_coupons', array() );
-			if ( ( $key = array_search( $removed_coupon_code, $applied_coupons ) ) !== false ) {
-				unset( $applied_coupons[ $key ] );
+			$left_coupons    = array_values( array_diff( array_map( 'wc_format_coupon_code', $applied_coupons ), array( wc_format_coupon_code( $removed_coupon_code ) ) ) );
+			if ( count( $left_coupons ) !== count( $applied_coupons ) ) {
 				// Set the updated applied coupons data to the data storage.
-				alg_wc_url_coupons_data_storage_set( 'alg_wc_url_coupons_applied_coupons', $applied_coupons );
+				alg_wc_url_coupons_data_storage_set( 'alg_wc_url_coupons_applied_coupons', $left_coupons );
 			}
 		}
 
@@ -336,6 +490,41 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 			$key = get_option( 'alg_wc_url_coupons_key', 'alg_apply_coupon' );
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			return ( isset( $_GET[ $key ] ) ? remove_query_arg( 'add-to-cart' ) : $url );
+		}
+
+		/**
+		 * Carry the coupon to the page where WooCommerce sends the shopper after adding the product.
+		 *
+		 * @version 1.9.0
+		 * @since   1.9.0
+		 *
+		 * @param string $url URL, empty if there is no redirect.
+		 *
+		 * @return string
+		 */
+		function keep_coupon_on_add_to_cart_redirect( $url ) {
+			$coupon_code = $this->get_url_coupon_code();
+			if ( '' === $coupon_code || $this->is_processed ) {
+				return $url;
+			}
+			if ( ! $url && 'yes' === get_option( 'woocommerce_cart_redirect_after_add' ) ) {
+				$url = wc_get_cart_url();
+			}
+			return ( $url ? add_query_arg( get_option( 'alg_wc_url_coupons_key', 'alg_apply_coupon' ), rawurlencode( $coupon_code ), $url ) : $url );
+		}
+
+		/**
+		 * Get the coupon code from the URL.
+		 *
+		 * @version 1.9.0
+		 * @since   1.9.0
+		 *
+		 * @return string
+		 */
+		function get_url_coupon_code() {
+			$key = get_option( 'alg_wc_url_coupons_key', 'alg_apply_coupon' );
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return ( isset( $_GET[ $key ] ) ? sanitize_text_field( wp_unslash( $_GET[ $key ] ) ) : '' );
 		}
 
 		/**
@@ -414,39 +603,45 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 		function maybe_set_additional_cookie( $coupon_code ) {
 			if ( 'yes' === get_option( 'alg_wc_url_coupons_cookie_enabled', 'no' ) ) {
 				$server_name = isset( $_SERVER['SERVER_NAME'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_NAME'] ) ) : '';
-				setcookie( 'alg_wc_url_coupons', $coupon_code, ( time() + get_option( 'alg_wc_url_coupons_cookie_sec', 1209600 ) ), '/', $server_name, false );
+				setcookie( 'alg_wc_url_coupons', $coupon_code, ( time() + alg_wc_url_coupons_get_cookie_lifetime() ), '/', $server_name, false );
 			}
 		}
 
 		/**
 		 * delay_notice.
 		 *
-		 * @version 1.6.4
+		 * @version 1.9.0
 		 * @since   1.3.0
 		 *
 		 * @todo    [maybe] (dev) still delay notice on `! $result`?
 		 */
 		function delay_notice( $coupon_code, $key, $result ) {
-			if ( ! $result ) {
+			if ( ! $result || ! isset( WC()->session ) ) {
 				return;
 			}
 			if ( WC()->cart->is_empty() ) {
-				$all_notices = alg_wc_url_coupons_data_storage_get( 'wc_notices', array() );
+				// Notices are always in the session, also when the data storage type is "Cookie".
+				$delayed_notices = (array) WC()->session->get( 'alg_wc_url_coupons_notices', array() );
+				$all_notices     = array_merge_recursive( $delayed_notices, (array) WC()->session->get( 'wc_notices', array() ) );
 				wc_clear_notices();
-				alg_wc_url_coupons_data_storage_set( 'alg_wc_url_coupons_notices', $all_notices );
+				WC()->session->set( 'alg_wc_url_coupons_notices', $all_notices );
 			}
 		}
 
 		/**
 		 * display_delayed_notice.
 		 *
-		 * @version 1.6.4
+		 * @version 1.9.0
 		 * @since   1.2.5
 		 */
 		function display_delayed_notice() {
-			if ( function_exists( 'WC' ) && isset( WC()->cart ) && ! WC()->cart->is_empty() && ( $notices = alg_wc_url_coupons_data_storage_get( 'alg_wc_url_coupons_notices', array() ) ) && ! empty( $notices ) ) {
-				alg_wc_url_coupons_data_storage_set( 'alg_wc_url_coupons_notices', null );
-				alg_wc_url_coupons_data_storage_set( 'wc_notices', $notices );
+			if ( ! $this->is_cart_ready() || ! isset( WC()->session ) || WC()->cart->is_empty() ) {
+				return;
+			}
+			$notices = WC()->session->get( 'alg_wc_url_coupons_notices', array() );
+			if ( ! empty( $notices ) ) {
+				WC()->session->set( 'alg_wc_url_coupons_notices', null );
+				WC()->session->set( 'wc_notices', $notices );
 			}
 		}
 
@@ -461,6 +656,10 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 		 */
 		function do_delay_coupon( $coupon_code ) {
 			if ( 'yes' === get_option( 'alg_wc_url_coupons_delay_coupon', 'no' ) ) {
+				if ( 'yes' === get_option( 'alg_wc_url_coupons_delay_coupon_until_valid', 'no' ) ) {
+					// Apply at once if the cart meets the conditions. A coupon that can not be used goes to WooCommerce, for its error message.
+					return ( $this->is_coupon_usable( $coupon_code ) && ! WC()->cart->has_discount( $coupon_code ) && ! $this->is_coupon_valid_for_cart( $coupon_code ) );
+				}
 				if ( 'yes' !== ( $delay_on_non_empty_cart = get_option( 'alg_wc_url_coupons_delay_coupon_non_empty_cart', 'yes' ) ) && ! WC()->cart->is_empty() ) {
 					if ( 'no' === $delay_on_non_empty_cart ) {
 						return false;
@@ -492,6 +691,17 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 			$result  = false;
 			$notices = get_option( 'alg_wc_url_coupons_delay_coupon_notice', array() );
 			$notices = array_map( 'do_shortcode', $notices );
+			if ( 'yes' === get_option( 'alg_wc_url_coupons_delay_coupon_until_valid', 'no' ) ) {
+				$this->hold_coupon( $coupon_code );
+				/* translators: %coupon_code% is a placeholder replaced with the actual coupon code. */
+				$notice = ( isset( $notices['waiting'] ) ? $notices['waiting'] : __( 'Your coupon "%coupon_code%" is saved. It will be applied as soon as your cart meets its conditions.', 'url-coupons-for-woocommerce-by-algoritmika' ) );
+				if ( '' !== $notice ) {
+					wc_add_notice( str_replace( '%coupon_code%', $coupon_code, $notice ), 'notice' );
+				}
+				do_action( 'alg_wc_url_coupons_coupon_delayed', $coupon_code, $key, true );
+				do_action( 'alg_wc_url_coupons_after_coupon_delayed', $coupon_code, $key, true );
+				return true;
+			}
 			if ( ! WC()->cart->has_discount( $coupon_code ) ) {
 				if ( wc_get_coupon_id_by_code( $coupon_code ) ) {
 					$coupons   = alg_wc_url_coupons_data_storage_get( 'alg_wc_url_coupons', array() );
@@ -503,7 +713,9 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 					}
 					$result = true;
 					do_action( 'alg_wc_url_coupons_coupon_delayed', $coupon_code, $key, $result );
-				} else {				/* translators: %coupon_code% is a placeholder replaced with the actual coupon code. */					$notice = ( isset( $notices['error_not_found'] ) ? $notices['error_not_found'] : __( 'Coupon "%coupon_code%" does not exist!', 'url-coupons-for-woocommerce-by-algoritmika' ) );
+				} else {
+					/* translators: %coupon_code% is a placeholder replaced with the actual coupon code. */
+					$notice = ( isset( $notices['error_not_found'] ) ? $notices['error_not_found'] : __( 'Coupon "%coupon_code%" does not exist!', 'url-coupons-for-woocommerce-by-algoritmika' ) );
 					if ( '' != $notice ) {
 						wc_add_notice( str_replace( '%coupon_code%', $coupon_code, $notice ), 'error' );
 					}
@@ -523,10 +735,9 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 		 *
 		 * e.g. http://example.com/?alg_apply_coupon=test
 		 *
-		 * @version 1.8.3
+		 * @version 1.9.0
 		 * @since   1.0.0
 		 *
-		 * @todo    [maybe] (feature) options to add products to cart with query arg?
 		 * @todo    [maybe] (dev) `if ( ! WC()->cart->has_discount( $coupon_code ) ) {}`?
 		 *
 		 * @param null $args
@@ -542,20 +753,61 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 			$key         = $args['key'];
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$coupon_code = ! empty( $args['coupon_code'] ) ? sanitize_text_field( $args['coupon_code'] ) : ( isset( $_GET[ $key ] ) ? sanitize_text_field( wp_unslash( $_GET[ $key ] ) ) : '' );
-			if (
-				! empty( $coupon_code ) &&
-				function_exists( 'WC' ) &&
-				apply_filters( 'alg_wc_url_coupons_apply_url_coupon_validation', true, $args )
-			) {
+
+			// Is there anything else to do in this URL, e.g. products to add to the cart?
+			$is_link = ( ! empty( $coupon_code ) || apply_filters( 'alg_wc_url_coupons_is_link', false ) );
+			if ( ! $is_link || ! $this->is_cart_ready() ) {
+				return;
+			}
+			$this->prevent_caching();
+			if ( ! apply_filters( 'alg_wc_url_coupons_apply_url_coupon_validation', true, $args ) ) {
+				return;
+			}
+			$this->is_processed = true;
+
+			$coupon_codes = ( ! empty( $coupon_code ) ? apply_filters( 'alg_wc_url_coupons_coupon_codes', array( $coupon_code ), $coupon_code ) : array() );
+			do_action( 'alg_wc_url_coupons_before_link_processed', $coupon_codes, $key );
+
+			$this->pending_coupons = count( $coupon_codes );
+			$results               = array();
+			foreach ( $coupon_codes as $coupon_code ) {
+				--$this->pending_coupons;
 				do_action( 'alg_wc_url_coupons_before_coupon_applied', $coupon_code, $key );
-				if ( $this->do_delay_coupon( $coupon_code ) ) {
+				if ( apply_filters( 'alg_wc_url_coupons_hold_coupon', false, $coupon_code ) && $this->is_coupon_usable( $coupon_code ) ) {
+					// The customer has to choose the product options first.
+					$this->hold_coupon( $coupon_code );
+					$result = true;
+				} elseif ( apply_filters( 'alg_wc_url_coupons_do_delay_coupon', $this->do_delay_coupon( $coupon_code ), $coupon_code ) ) {
 					// Delay coupon
 					$result = $this->delay_coupon( $coupon_code, $key );
 				} else {
 					// Apply coupon
 					$result = $this->apply_coupon( $coupon_code, $key );
 				}
+				$results[ $coupon_code ] = $result;
+				if ( 0 === $this->pending_coupons ) {
+					do_action( 'alg_wc_url_coupons_link_processed', $results, $key );
+				}
 				do_action( 'alg_wc_url_coupons_after_coupon_applied', $coupon_code, $key, $result );
+			}
+			if ( empty( $coupon_codes ) ) {
+				do_action( 'alg_wc_url_coupons_link_processed', $results, $key );
+			}
+			do_action( 'alg_wc_url_coupons_after_link_processed', $results, $key );
+		}
+
+		/**
+		 * The page of a link must not be stored by a cache: the next visitor would get it without the coupon.
+		 *
+		 * @version 1.9.0
+		 * @since   1.9.0
+		 */
+		function prevent_caching() {
+			if ( function_exists( 'wc_maybe_define_constant' ) ) {
+				wc_maybe_define_constant( 'DONOTCACHEPAGE', true );
+			}
+			if ( ! headers_sent() ) {
+				nocache_headers();
 			}
 		}
 
@@ -587,14 +839,14 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons_Core' ) ) :
 		/**
 		 * apply_coupon.
 		 *
-		 * @version 1.5.2
+		 * @version 1.9.0
 		 * @since   1.5.2
-		 *
-		 * @todo    [next] (dev) use `WC()->cart->apply_coupon()` instead of `WC()->cart->add_discount()`
 		 */
 		function apply_coupon( $coupon_code, $key ) {
-			$result = WC()->cart->add_discount( $coupon_code );
+			$this->is_applying = true;
+			$result            = WC()->cart->apply_coupon( $coupon_code );
 			do_action( 'alg_wc_url_coupons_coupon_applied', $coupon_code, $key, $result );
+			$this->is_applying = false;
 			return $result;
 		}
 

@@ -2,16 +2,16 @@
 Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli
 Tags: woocommerce, coupons, url coupons, woo commerce
 Requires at least: 4.4
-Tested up to: 7.1
-Stable tag: 1.8.5
+Tested up to: 7.2
+Stable tag: 1.9.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Apply discounts & coupons via URL (link) to enhance  user experience and increase conversion rates on your store
+Apply WooCommerce coupons with a link. Make, copy and check coupon links for emails, ads and social posts.
 
 == Description ==
 
-> “Easy To Use And Works!: URL Coupons for WooCommerce plugin is extremely easy to use. Basically, plug and play. Very light-weight and performance focused. Love it!” – ⭐⭐⭐⭐⭐  [carmpocalypse](https://wordpress.org/support/topic/easy-to-use-and-works-29/)
+> “Easy To Use And Works!: URL Coupons for WooCommerce plugin is extremely easy to use. Basically, plug and play. Very light-weight and performance focused. Love it!” ⭐⭐⭐⭐⭐  [carmpocalypse](https://wordpress.org/support/topic/easy-to-use-and-works-29/)
 
 [Main Page](https://wpfactory.com/item/url-coupons-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "Main Page") | [Demo (Pro Version)](https://urlcoupons.instawp.xyz/ "Demo") | [Support Forum](https://wpfactory.com/support/item/url-coupons-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "Support Forum") | [Documentation & How to](https://wpfactory.com/docs/url-coupons-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "Documentation & How to")
 
@@ -31,10 +31,24 @@ Perfect for promotions, marketing campaigns, and increasing conversion rates.
 
 ### 🚀 Customize URL Key for Coupon Application ###
 
-Define custom URL keys to allow customers to apply standard shop coupons directly through a URL. For example, use a link like this to apply the discount  and enhance user experience (and reflect your marketing strategy branding)
+Coupon links work with the coupons you already have in WooCommerce. A link looks like this, and you can change the word `alg_apply_coupon` to your own:
 `
-http://example.com/?apply_coupon=couponcode
+https://example.com/?alg_apply_coupon=couponcode
 `
+
+### 🚀 Make, Copy and Check Links ###
+
+* **Link maker:** choose the coupon and the page to open, and copy the finished link.
+* **Copy link:** in the list of coupons and on the page of every coupon.
+* **Check a link:** paste a link that does not work and see why, for example an expired coupon, a wrong key or another website.
+
+### 🚀 Coupons That Wait for the Cart ###
+
+Customers often open the link before they shop. The plugin can keep the coupon and apply it as soon as the cart meets its conditions, for example the minimum spend or the right product.
+
+### 🚀 Write the Message With AI (Optional) ###
+
+Get a short email, text message or post for your link. The link, the coupon code and the discount are filled in by the plugin, not by AI. You read the text and send it yourself.
 
 ### 🚀 Customize Notice Messages for Coupons ###
 
@@ -55,21 +69,41 @@ Additionally, you have the option to hide the field either always or only when a
 ### 🚀 Advanced Options ###
 
 * Advanced compatibility with WP Rocket caching plugin
-* Javascript reload: Reload the page via javascript when the coupon is detected from the URL
 * Control main hook: Select the main hook used to detect and handle the coupon via URL, whether it was WP Loaded or Init
 * Control data storage type: Select the way the data from the plugin will be stored/retrieved (session or cookie)
 * Fire extra cookie on coupon activation
+* Works with the Cart and Checkout blocks and with the classic cart and checkout
 
 ___
 ## ❤️ User Testimonials: See What Others Are Saying!##
 
-> “Great Support!: The support team of this plugin in really helpful, they solved my problem really fast! Thank you!” – ⭐⭐⭐⭐⭐ [Datacaixa](https://wordpress.org/support/topic/great-support-2995/)
+> “Great Support!: The support team of this plugin in really helpful, they solved my problem really fast! Thank you!” ⭐⭐⭐⭐⭐ [Datacaixa](https://wordpress.org/support/topic/great-support-2995/)
 
-> “great plugin and bombastic support!: The plugin is perfect for all who are looking for a plugin which automatically adds coupons by URL. and the Support is also BOMBASTIC! Really good guy! Thanks and all the best I wish you. 🙂” – ⭐⭐⭐⭐⭐ [eltoine](https://wordpress.org/support/topic/great-plugin-and-bombastic-suport/)
+> “great plugin and bombastic support!: The plugin is perfect for all who are looking for a plugin which automatically adds coupons by URL. and the Support is also BOMBASTIC! Really good guy! Thanks and all the best I wish you. 🙂” ⭐⭐⭐⭐⭐ [eltoine](https://wordpress.org/support/topic/great-plugin-and-bombastic-suport/)
 
 ## 🏆 Do More: PRO Version ##
 
 The premium version of [Apply Coupons by Link: URL Coupons for WooCommerce](https://wpfactory.com/item/url-coupons-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme) plugin allows more flexibility & advanced options, take a look at what it offers:
+
+### 🏆 Products and Quantities in the Link ###
+
+Put one or more products in the cart, with or without a coupon, and choose if products that are in the cart already stay or go:
+`
+https://example.com/?alg_products=17:2,25&alg_cart=empty
+`
+This link empties the cart, then adds two pieces of product 17 and one of product 25. Variations work too. If a product has options and the link does not say which, the customer goes to the product page to choose.
+
+### 🏆 Several Coupons in One Link ###
+
+Separate the codes with commas: `?alg_apply_coupon=code1,code2`. WooCommerce still decides which coupons can be used together.
+
+### 🏆 Clicks, Orders and Sales of Each Link ###
+
+See how often each coupon link was opened, how many paid orders followed and what they brought in. Refunds are taken off, bots and your own clicks are not counted.
+
+### 🏆 QR Code and Campaign Tags ###
+
+Download the link as a QR code for flyers and packaging, and add utm tags for your statistics.
 
 ### 🏆 Automatically Add Coupon Products to Cart Via URL ###
 
@@ -87,18 +121,22 @@ Automatically redirect users to a specified page after a coupon is successfully 
 
 Set unique redirect URLs for each coupon to guide users to specific pages after applying the coupon, this option adds "URL Coupons: Redirect URL" field to each coupon admin edit page.
 
+### 🏆 Reload the Page ###
+
+Reload the page once in the browser when it has a coupon in the address, for stores with a strong page cache.
+
 ### 🏆 Customize Notice Messages By Coupon ###
 
 You can even go further and provide a tailored experience based on coupon being in use, so that traffic coming from a specific campaign can see messages related to the coupon they used, configurable at coupon level.
 
 
-> “I needed a light-weight plugin to generate URL Coupons and the URL Coupons for WooCommerce did not disappoint. Thanks for this wonderful plugin.” – ⭐⭐⭐⭐⭐ [Carm](https://wpfactory.com/item/url-coupons-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme)
+> “I needed a light-weight plugin to generate URL Coupons and the URL Coupons for WooCommerce did not disappoint. Thanks for this wonderful plugin.” ⭐⭐⭐⭐⭐ [Carm](https://wpfactory.com/item/url-coupons-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme)
 
-> “Great Plugin – Very good assistance. The plugin works fine and it does what it says. The assistance’s been very helpful in helping us with an issue. Thx” – ⭐⭐⭐⭐⭐ [Eugenio](https://wpfactory.com/item/url-coupons-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme)
+> “Great Plugin. Very good assistance. The plugin works fine and it does what it says. The assistance’s been very helpful in helping us with an issue. Thx” ⭐⭐⭐⭐⭐ [Eugenio](https://wpfactory.com/item/url-coupons-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme)
 
-> “Good customer service! I recommend!” – ⭐⭐⭐⭐⭐ [Valentin](https://wpfactory.com/item/url-coupons-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme)
+> “Good customer service! I recommend!” ⭐⭐⭐⭐⭐ [Valentin](https://wpfactory.com/item/url-coupons-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme)
 
-> “Excellent assistance: Support was here when I needed, the plugin works well” – ⭐⭐⭐⭐⭐ [ecommerce Comptoirdesflandres](https://wordpress.org/support/topic/excellent-assistance-8/)
+> “Excellent assistance: Support was here when I needed, the plugin works well” ⭐⭐⭐⭐⭐ [ecommerce Comptoirdesflandres](https://wordpress.org/support/topic/excellent-assistance-8/)
 
 ___
 ## 💯 Why WPFactory?##
@@ -130,12 +168,34 @@ WPFactory has a diverse range of plugins tailored to enhance your experience:
 
 
 
+== External services ==
+
+This plugin can connect to **WPFactory AI** (https://ai.wpfactory.com), a service run by WPFactory, to write a short message for a coupon link. It is optional. Nothing is sent until a site administrator connects the site on WPFactory > AI Credits and somebody clicks the AI button.
+
+* When you connect: the site address and the email address you enter.
+* When you click "Write the message": the name and language of the shop, the kind of message (for example email) and the note you typed. The coupon code, the discount and the link are not sent, the plugin fills them in.
+* No customer, order or product data is sent.
+
+WPFactory AI passes the text to Anthropic, its AI provider, to produce the answer. It keeps only numbers about each request, never its content. Terms: https://wpfactory.com/terms-conditions/#wpfactory-ai and privacy policy: https://wpfactory.com/privacy-policy/#wpfactory-ai
+
 == Frequently Asked Questions ==
-= What can I do if the coupon is not being applied as it should? =
-Please try to change one option below at a time and test again:
--  Change **Advanced > Main hook > Hook** option.
--  Set **Advanced > Data storage type** as **Cookie**.
--  Enable **Advanced > Javascript reload** option.
+
+= The coupon is not applied. What can I do? =
+Go to **WPFactory > Coupons by URL > Links** and paste the link in "Check a link". If the link is fine but visitors still do not get the coupon, change one of these options at a time and test again in a private window:
+
+* Turn on **General > Visitors > Remember visitors on every page**.
+* Set **Advanced > Memory > Remember coupons in** to the cookie.
+* Change **Advanced > For Developers > Hook**.
+* Ask your cache plugin or CDN to skip addresses with `alg_apply_coupon`.
+
+= Can a link add products without a coupon? =
+In the free version, a WooCommerce link can add one product: `?add-to-cart=17&quantity=2`. You can put a coupon in the same link: `?add-to-cart=17&alg_apply_coupon=couponcode`. For several products with quantities, and to empty the cart first, use `alg_products` in the Pro version.
+
+= The customer opens the link with an empty cart. Is the coupon lost? =
+No, if **General > Coupon waits for the cart** is on. The coupon is kept and applied when the cart meets its conditions.
+
+= Can I use more than one coupon in a link? =
+Yes, in the Pro version, with commas between the codes.
 
 == Installation ==
 
@@ -159,9 +219,31 @@ Please try to change one option below at a time and test again:
 4. After the installation is complete, click “Activate”.
 
 **Post-Activation:**
-Once activated, access the plugin's settings by navigating to “WooCommerce > Settings” and look for the relevant tab.
+Once activated, access the plugin's settings by navigating to “WPFactory > Coupons by URL”.
 
 == Changelog ==
+
+= 1.9.0 - 28/12/2026 =
+* Fix - Fatal error on some pages when a coupon link was opened without a cart.
+* Fix - Coupon was lost when WooCommerce redirects to the cart after adding a product.
+* Fix - Saving the settings in the free version no longer resets Pro options.
+* Fix - Pro - Products of a coupon: variable products and variations are handled correctly.
+* Fix - Pro - Custom redirect addresses with special characters are kept.
+* Feature - "Links" section added: make, copy and check coupon links.
+* Feature - "Copy link" added to the coupons list and the coupon page.
+* Feature - "When to apply it" option added: the coupon waits until the cart meets its conditions (disabled by default for existing stores).
+* Feature - "But not after an order" option added: saved coupons do not come back after an order (disabled by default for existing stores).
+* Feature - "Write the message" with AI added (optional).
+* Feature - Pro - Products, variations and quantities in the link, with or without a coupon.
+* Feature - Pro - Several coupons in one link.
+* Feature - Pro - Clicks, orders and sales of coupon links.
+* Feature - Pro - QR code and campaign tags.
+* Dev - Admin settings restyled. All settings are in the same place.
+* Dev - Cart and Checkout blocks compatibility declared.
+* Dev - WPFactory AI - Library added (v1.8.0).
+* Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
+* Dev - WPFactory Key Manager - Library updated (to v1.1.3).
+* Tested up to: 7.2.
 
 = 1.8.5 - 20/11/2026 =
 * WC tested up to: 11.3.

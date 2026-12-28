@@ -1,0 +1,682 @@
+/**
+ * URL Coupons for WooCommerce - Admin CSS
+ *
+ * Loaded on the plugin's own settings tab only.
+ *
+ * @version 1.9.0
+ * @since   1.9.0
+ *
+ * @author WPFactory
+ */
+
+.alg-wc-uc {
+	--alg-wc-uc-accent: var(--wp-admin-theme-color, #2271b1);
+	--alg-wc-uc-line: #e0e0e0;
+	clear: both;
+	max-width: 1000px;
+	padding-top: 12px;
+}
+
+/* The bar at the top: as wide as the page, right under the admin bar. */
+.alg-wc-uc-header {
+	padding: 14px 22px;
+	border-bottom: 1px solid #e0e0e0;
+	background: #fff;
+}
+
+.alg-wc-uc-header__top {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.alg-wc-uc-header__top img {
+	flex: none;
+	width: 40px;
+	height: 40px;
+}
+
+.alg-wc-uc-header__name {
+	flex: 1;
+	min-width: 0;
+}
+
+.alg-wc-uc-header__name h1 {
+	margin: 0;
+	padding: 0;
+	color: #1d2327;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.alg-wc-uc-header__name span {
+	display: block;
+	color: #646970;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.alg-wc-uc-header__links {
+	display: flex;
+	flex: none;
+	gap: 20px;
+}
+
+.alg-wc-uc-header__links a {
+	text-decoration: none;
+}
+
+.alg-wc-uc-header__links a:hover {
+	text-decoration: underline;
+}
+
+/* The settings sections. */
+.alg-wc-uc-header.has-tabs {
+	padding-bottom: 0;
+}
+
+.alg-wc-uc-header__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 22px;
+	margin-top: 8px;
+}
+
+.alg-wc-uc-header__tabs a {
+	margin-bottom: -1px;
+	padding: 9px 0;
+	border-bottom: 3px solid transparent;
+	color: #50575e;
+	font-size: 13px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.alg-wc-uc-header__tabs a:hover {
+	color: var(--wp-admin-theme-color, #2271b1);
+}
+
+.alg-wc-uc-header__tabs a.current {
+	border-color: var(--wp-admin-theme-color, #2271b1);
+	color: #1d2327;
+	font-weight: 600;
+}
+
+/* Cards. */
+.alg-wc-uc-card {
+	box-sizing: border-box;
+	margin: 0 0 20px;
+	border: 1px solid var(--alg-wc-uc-line);
+	border-radius: 8px;
+	background: #fff;
+}
+
+.alg-wc-uc-card > h2 {
+	margin: 0;
+	padding: 16px 24px;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.alg-wc-uc-card > div[id$="-description"] {
+	margin-top: -10px;
+	padding: 0 24px 16px;
+	color: #50575e;
+}
+
+.alg-wc-uc-card > div[id$="-description"] > p {
+	max-width: 760px;
+	margin: 0 0 6px;
+}
+
+.alg-wc-uc-card > div[id$="-description"] pre {
+	overflow-x: auto;
+}
+
+.alg-wc-uc-card .form-table {
+	table-layout: fixed;
+	width: 100%;
+	margin: 0;
+	border-top: 1px solid var(--alg-wc-uc-line);
+}
+
+.alg-wc-uc-card .form-table:not(:has(tr)) {
+	display: none;
+}
+
+.alg-wc-uc-card .form-table th {
+	width: 220px;
+	padding: 18px 16px 18px 24px;
+	font-weight: 500;
+}
+
+.alg-wc-uc-card .form-table td.forminp {
+	padding: 14px 24px 14px 0;
+}
+
+.alg-wc-uc-card .form-table tr + tr > * {
+	border-top: 1px solid #f0f0f0;
+}
+
+.alg-wc-uc-card .form-table p.description {
+	margin: 6px 0 0;
+	font-size: 13px;
+}
+
+.alg-wc-uc-card .form-table input[type="text"],
+.alg-wc-uc-card .form-table textarea {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+}
+
+.alg-wc-uc-card .form-table fieldset {
+	margin: 0;
+	padding: 0;
+}
+
+.alg-wc-uc-card .form-table fieldset + fieldset {
+	margin-top: 4px;
+}
+
+.alg-wc-uc-card .form-table fieldset label {
+	margin: 0 !important;
+}
+
+/* Yes or no. It is WooCommerce's own checkbox. */
+.alg-wc-uc td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"]) {
+	position: relative;
+	box-sizing: border-box;
+	width: 36px;
+	min-width: 36px;
+	height: 20px;
+	margin: 4px 6px 4px 0;
+	border: 1px solid #757575;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: none;
+	vertical-align: middle;
+	transition: background-color 0.15s, border-color 0.15s;
+}
+
+.alg-wc-uc td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"])::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	float: none;
+	width: 12px;
+	height: 12px;
+	margin: 0;
+	border-radius: 50%;
+	background: #757575;
+	transition: transform 0.15s;
+}
+
+.alg-wc-uc td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"]):checked {
+	border-color: var(--alg-wc-uc-accent);
+	background: var(--alg-wc-uc-accent);
+}
+
+.alg-wc-uc td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"]):checked::before {
+	background: #fff;
+	transform: translateX(16px);
+}
+
+.rtl .alg-wc-uc td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"]) {
+	margin: 4px 0 4px 6px;
+}
+
+.rtl .alg-wc-uc td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"])::before {
+	right: 3px;
+	left: auto;
+}
+
+.rtl .alg-wc-uc td.forminp-checkbox input[type="checkbox"]:not([id$="_reset"]):checked::before {
+	transform: translateX(-16px);
+}
+
+.alg-wc-uc td.forminp-checkbox input[type="checkbox"]:focus-visible {
+	outline: 2px solid var(--alg-wc-uc-accent);
+	outline-offset: 2px;
+}
+
+.alg-wc-uc td.forminp-checkbox input[type="checkbox"]:disabled {
+	opacity: 0.45;
+}
+
+/* The chosen places and what is under them. */
+.alg-wc-uc-card .form-table .select2-container {
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: 100%;
+}
+
+.alg-wc-uc-note {
+	display: block;
+	margin-top: 4px;
+	color: #646970;
+	font-size: 13px;
+}
+
+/* The button that saves stays in view. */
+#mainform > p.submit {
+	position: sticky;
+	z-index: 10;
+	bottom: 0;
+	margin: 0;
+	padding: 12px 0;
+	background: #f0f0f1;
+	box-shadow: 0 -1px 0 #e0e0e0;
+}
+
+/* Options that are only in Pro. */
+.alg-wc-uc-pro-badge {
+	display: inline-block;
+	margin-inline-start: 4px;
+	padding: 0 8px;
+	border-radius: 10px;
+	background: var(--alg-wc-uc-accent);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	text-decoration: none;
+	vertical-align: 1px;
+}
+
+a.alg-wc-uc-pro-badge:hover,
+a.alg-wc-uc-pro-badge:focus {
+	color: #fff;
+}
+
+.alg-wc-uc-card.is-pro {
+	border-color: var(--alg-wc-uc-accent);
+}
+
+.alg-wc-uc-pro-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 14px 24px;
+	border-radius: 7px;
+	background: #f0f6fc;
+	background: color-mix(in srgb, var(--alg-wc-uc-accent) 7%, #fff);
+}
+
+.alg-wc-uc-pro-head h2 {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.alg-wc-uc-pro-head p {
+	margin: 6px 0 0;
+	color: #50575e;
+}
+
+.alg-wc-uc-pro-head .button {
+	flex-shrink: 0;
+}
+
+/* A box next to the settings. */
+.alg-wc-uc.has-pro-box {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 280px;
+	gap: 20px;
+	align-items: start;
+	max-width: 1300px;
+}
+
+.alg-wc-uc.has-pro-box > .alg-wc-uc-main {
+	grid-row: 1;
+	grid-column: 1;
+	min-width: 0;
+}
+
+.alg-wc-uc-pro-box {
+	position: sticky;
+	top: 52px;
+	grid-row: 1;
+	grid-column: 2;
+	padding: 20px 24px 24px;
+	border-top: 4px solid var(--alg-wc-uc-accent);
+}
+
+.alg-wc-uc-pro-box > h2 {
+	margin: 0 0 12px;
+	padding: 0;
+	font-size: 16px;
+}
+
+.alg-wc-uc-pro-box ul {
+	margin: 0 0 16px;
+}
+
+.alg-wc-uc-pro-box li {
+	position: relative;
+	margin: 0 0 10px;
+	padding-inline-start: 24px;
+	line-height: 1.45;
+}
+
+.alg-wc-uc-pro-box li::before {
+	content: "\f147";
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+	color: var(--alg-wc-uc-accent);
+	font: 20px/1 dashicons;
+}
+
+@media screen and (max-width: 1200px) {
+
+	.alg-wc-uc.has-pro-box {
+		display: block;
+		max-width: 1000px;
+	}
+
+	.alg-wc-uc-pro-box {
+		position: static;
+	}
+
+	.alg-wc-uc-pro-box ul {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: 24px;
+	}
+}
+
+@media screen and (max-width: 782px) {
+
+	.alg-wc-uc-header {
+		padding: 12px 10px;
+	}
+
+	.alg-wc-uc-header__top {
+		flex-wrap: wrap;
+	}
+
+	.alg-wc-uc-header__tabs {
+		flex-wrap: nowrap;
+		overflow: auto hidden;
+	}
+
+	.alg-wc-uc-header__tabs a {
+		margin-bottom: 0;
+	}
+
+	.alg-wc-uc-header__links {
+		box-sizing: border-box;
+		flex-basis: 100%;
+		padding-inline-start: 54px;
+	}
+
+	.alg-wc-uc-card > h2 {
+		padding: 14px 16px;
+	}
+
+	.alg-wc-uc-card > div[id$="-description"] {
+		padding: 0 16px 14px;
+	}
+
+	.alg-wc-uc-card .form-table,
+	.alg-wc-uc-card .form-table tbody,
+	.alg-wc-uc-card .form-table tr {
+		display: block;
+	}
+
+	.alg-wc-uc-card .form-table th,
+	.alg-wc-uc-card .form-table td.forminp {
+		box-sizing: border-box;
+		width: 100%;
+	}
+
+	.alg-wc-uc-card .form-table th {
+		padding: 14px 16px 4px;
+	}
+
+	.alg-wc-uc-card .form-table td.forminp {
+		padding: 4px 16px 14px;
+	}
+
+	.alg-wc-uc-card .form-table tr > td {
+		border-top: 0 !important;
+	}
+
+	.alg-wc-uc-pro-head {
+		display: block;
+		padding: 14px 16px;
+	}
+
+	.alg-wc-uc-pro-head .button {
+		margin-top: 10px;
+	}
+
+	.alg-wc-uc-pro-box > h2 {
+		padding: 0;
+	}
+
+	.alg-wc-uc-pro-box ul {
+		display: block;
+	}
+}
+
+.alg-wc-uc-card .form-table .select2-selection__choice {
+	box-sizing: border-box;
+	max-width: 100%;
+	white-space: normal;
+}
+
+/* Fields: as wide as they need. */
+.alg-wc-uc-card .form-table input[type="number"] {
+	width: 160px;
+}
+
+.alg-wc-uc-card .form-table select {
+	max-width: 100%;
+	min-width: 280px;
+}
+
+.alg-wc-uc-card .form-table code {
+	overflow-wrap: anywhere;
+}
+
+/* "Links" section. There is nothing to save. */
+#mainform:has(.alg-wc-uc-maker) > p.submit {
+	display: none;
+}
+
+.alg-wc-uc-intro {
+	margin-top: -10px;
+	padding: 0 24px 16px;
+	color: #50575e;
+}
+
+.alg-wc-uc-intro p {
+	max-width: 760px;
+	margin: 0;
+}
+
+.alg-wc-uc-main .form-table input[type="text"],
+.alg-wc-uc-main .form-table input[type="url"] {
+	max-width: 420px;
+}
+
+.alg-wc-uc-main #alg-wc-uc-page-url {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	margin-top: 8px;
+}
+
+.alg-wc-uc-main #alg-wc-uc-page-url[hidden] {
+	display: none;
+}
+
+.alg-wc-uc-result {
+	padding: 16px 24px 20px;
+	border-top: 1px solid var(--alg-wc-uc-line);
+}
+
+.alg-wc-uc-result > label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+}
+
+.alg-wc-uc-result .description:empty {
+	display: none;
+}
+
+.alg-wc-uc-result textarea {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 640px;
+}
+
+.alg-wc-uc-check-list {
+	max-width: 760px;
+	margin: 12px 0 0;
+}
+
+.alg-wc-uc-check-list:empty {
+	display: none;
+}
+
+.alg-wc-uc-check-list li {
+	position: relative;
+	margin: 0 0 8px;
+	padding-inline-start: 26px;
+	line-height: 1.5;
+}
+
+.alg-wc-uc-check-list li::before {
+	content: "\f348";
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+	color: #646970;
+	font: 18px/1.1 dashicons;
+}
+
+.alg-wc-uc-check-list .is-ok {
+	font-weight: 600;
+}
+
+.alg-wc-uc-check-list .is-ok::before {
+	content: "\f12a";
+	color: #00803a;
+}
+
+.alg-wc-uc-check-list .is-error::before {
+	content: "\f534";
+	color: #b32d2e;
+}
+
+/* Products of a link. */
+.alg-wc-uc-product {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	max-width: 560px;
+	margin-bottom: 8px;
+}
+
+.alg-wc-uc-product .select2-container {
+	flex: 1;
+}
+
+.alg-wc-uc-main .form-table .alg-wc-uc-product input[type="number"] {
+	flex: none;
+	width: 72px;
+	margin: 0;
+}
+
+.alg-wc-uc-utm {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+	max-width: 560px;
+}
+
+.alg-wc-uc-main .form-table .alg-wc-uc-utm input[type="text"] {
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+}
+
+.alg-wc-uc-qr {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 16px;
+	margin-top: 16px;
+}
+
+.alg-wc-uc-qr[hidden] {
+	display: none;
+}
+
+.alg-wc-uc-qr canvas {
+	width: 140px;
+	height: 140px;
+	border: 1px solid var(--alg-wc-uc-line);
+}
+
+.alg-wc-uc-results-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.alg-wc-uc-results-table th,
+.alg-wc-uc-results-table td {
+	padding: 10px 24px;
+	border-top: 1px solid var(--alg-wc-uc-line);
+	text-align: start;
+}
+
+.alg-wc-uc-results-table .is-number {
+	text-align: end;
+}
+
+@media screen and (max-width: 782px) {
+
+	.alg-wc-uc-intro {
+		padding: 0 16px 14px;
+	}
+
+	.alg-wc-uc-result {
+		padding: 14px 16px 16px;
+	}
+
+	.alg-wc-uc-card .form-table select {
+		width: 100%;
+		min-width: 0;
+	}
+
+	.alg-wc-uc-main .form-table input[type="text"],
+	.alg-wc-uc-main .form-table input[type="url"] {
+		max-width: none;
+	}
+
+	.alg-wc-uc-product {
+		flex-wrap: wrap;
+	}
+
+	.alg-wc-uc-product .select2-container {
+		flex-basis: 100%;
+	}
+
+	.alg-wc-uc-utm {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.alg-wc-uc-results-table th,
+	.alg-wc-uc-results-table td {
+		padding: 10px 8px;
+		overflow-wrap: anywhere;
+	}
+}

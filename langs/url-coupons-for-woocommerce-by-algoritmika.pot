@@ -2,621 +2,1162 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: url-coupons-for-woocommerce-by-algoritmika 1.8.5\n"
+"Project-Id-Version: Coupons & Add to Cart by URL Links for WooCommerce 1.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/url-coupons-for-woocommerce-by-algoritmika\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T20:04:07+01:00\n"
+"POT-Creation-Date: 2026-12-28T09:17:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: url-coupons-for-woocommerce-by-algoritmika\n"
 
 #. Plugin Name of the plugin
-msgid "Coupons & Add to Cart by URL Links for WooCommerce Pro"
+#: url-coupons-woocommerce.php
+msgid "Coupons & Add to Cart by URL Links for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: url-coupons-woocommerce.php
 msgid "https://wpfactory.com/item/url-coupons-woocommerce/"
 msgstr ""
 
 #. Description of the plugin
+#: url-coupons-woocommerce.php
 msgid "Let your customers apply standard WooCommerce discount coupons via URL."
 msgstr ""
 
 #. Author of the plugin
+#: url-coupons-woocommerce.php
 msgid "WPFactory"
 msgstr ""
 
 #. Author URI of the plugin
+#: url-coupons-woocommerce.php
 msgid "https://wpfactory.com"
 msgstr ""
 
-#: includes/class-alg-wc-url-coupons-core.php:500
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:177
+#: includes/class-alg-wc-url-coupons-ai.php:71
+#: includes/class-alg-wc-url-coupons.php:154
+msgid "Coupons by URL"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:107
+msgid "Buy credits"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:110
+#: includes/class-alg-wc-url-coupons-ai.php:310
+msgid "Turn on AI"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:164
+msgid "AI is not available."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:170
+msgid "AI is not available for this plugin yet. Nothing was charged."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:204
+msgid "The AI gave no usable answer. Please try again."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:206
+msgid "Nothing was charged."
+msgstr ""
+
+#. Translators: %1$s: Number of credits used, %2$s: Number of credits left.
+#: includes/class-alg-wc-url-coupons-ai.php:224
+#, php-format
+msgid "Credits used: %1$s, left: %2$s."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:256
+msgid "Working on it..."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:257
+#: includes/class-alg-wc-url-coupons-links.php:160
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:274
+#: includes/class-alg-wc-url-coupons-ai.php:297
+msgid "Write the message"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:275
+msgid "AI writes a short text for the link above. You read it, change it and send it yourself."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:279
+msgid "Where"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:282
+msgid "Email"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:283
+msgid "WhatsApp or SMS"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:284
+msgid "Social media post"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:289
+msgid "What is it about?"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:291
+msgid "Thank customers who bought shoes last month, friendly tone"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:292
+msgid "Write in the language that you want the message in. Do not enter personal data of customers."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:299
+msgid "Uses AI credits."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:304
+msgid "Message"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:305
+#: includes/class-alg-wc-url-coupons-links.php:233
+#: includes/class-alg-wc-url-coupons-links.php:481
+msgid "Copy"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:311
+msgid "An administrator has to connect the shop once."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:333
+msgid "Make a link first."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-ai.php:406
+msgid "Please read it before you send it."
+msgstr ""
+
+#. translators: %coupon_code% is a placeholder replaced with the actual coupon code.
+#. translators: %coupon_code%: Placeholder, do not translate.
+#: includes/class-alg-wc-url-coupons-core.php:697
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:174
+#, php-format
+msgid "Your coupon \"%coupon_code%\" is saved. It will be applied as soon as your cart meets its conditions."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-core.php:710
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:164
 msgid "Coupon code applied successfully."
 msgstr ""
 
 #. translators: %coupon_code% is a placeholder replaced with the actual coupon code.
-#: includes/class-alg-wc-url-coupons-core.php:506
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:200
+#. translators: %coupon_code%: Placeholder, do not translate.
+#: includes/class-alg-wc-url-coupons-core.php:718
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:193
+#, php-format
 msgid "Coupon \"%coupon_code%\" does not exist!"
 msgstr ""
 
-#: includes/class-alg-wc-url-coupons-core.php:512
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:188
+#: includes/class-alg-wc-url-coupons-core.php:724
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:183
 msgid "Coupon code already applied!"
 msgstr ""
 
-#: includes/class-alg-wc-url-coupons-core.php:582
+#: includes/class-alg-wc-url-coupons-core.php:834
 msgid "WP Loaded"
 msgstr ""
 
-#: includes/class-alg-wc-url-coupons-core.php:583
+#: includes/class-alg-wc-url-coupons-core.php:835
 msgid "Init"
 msgstr ""
 
-#: includes/class-alg-wc-url-coupons.php:145
-msgid "Coupons by URL"
+#: includes/class-alg-wc-url-coupons-links.php:156
+msgid "Copied"
 msgstr ""
 
-#: includes/class-alg-wc-url-coupons.php:146
+#: includes/class-alg-wc-url-coupons-links.php:157
+msgid "Enter a coupon code first."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:158
+msgid "Enter the full address of the page, starting with https://"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:159
+msgid "Checking..."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:178
+msgid "Home page"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:179
+msgid "Shop"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:180
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:249
+msgid "Cart"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:181
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:250
+msgid "Checkout"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:185
+msgid "Make a link"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:186
+msgid "Everyone who opens the link gets the coupon. Put it in a newsletter, a message, an ad or on a button."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:189
+msgid "Coupon code"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:202
+msgid "One of your WooCommerce coupons."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:210
+msgid "Page to open"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:216
+msgid "Another page"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:218
+msgid "Address of the page"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:230
+msgid "Your link"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:250
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:107
+msgid "Products"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:250
+msgid "Put products in the cart, with quantities and variations, with or without a coupon"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:251
+msgid "Several coupons"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:251
+msgid "Use more than one coupon in the same link"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:252
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:132
+msgid "Campaign tags"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:252
+msgid "Add utm_source, utm_medium and utm_campaign for your statistics"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:253
+msgid "QR code"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:253
+msgid "Download the link as a QR code for flyers and packaging"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:254
+msgid "Clicks, orders, sales"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:254
+msgid "See what each coupon link brought in"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:260
+#: includes/settings/class-alg-wc-settings-url-coupons.php:247
+msgid "Pro"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:277
+msgid "Check a link"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:278
+msgid "Paste a link that does not work as you expect. You will see what is wrong. Your cart and the coupon are not touched."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:280
+#: includes/class-alg-wc-url-coupons-links.php:458
+#: includes/class-alg-wc-url-coupons-links.php:504
+msgid "Link"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:283
+msgid "Check"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:328
+msgid "This is not a full link. It has to start with https://"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:334
+msgid "Coupon links are turned off in the \"General\" settings."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:337
+msgid "Coupons are turned off in WooCommerce > Settings > General."
+msgstr ""
+
+#. translators: %s: Domain.
+#: includes/class-alg-wc-url-coupons-links.php:345
+#, php-format
+msgid "The address of your store is %s. Use exactly this address: the redirect to it can lose the coupon."
+msgstr ""
+
+#. translators: %s: Domain.
+#: includes/class-alg-wc-url-coupons-links.php:348
+#, php-format
+msgid "The link goes to another website. The address of your store is %s."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:353
+msgid "This page has no cart. Use a page of your store."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:356
+msgid "A part of the link is after the # sign, where the store can not read it. Move the # part to the end."
+msgstr ""
+
+#. translators: %s: Example, e.g. ?alg_apply_coupon=couponcode.
+#: includes/class-alg-wc-url-coupons-links.php:366
+#, php-format
+msgid "There is no coupon in the link. It has to contain %s."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:378
+msgid "The link is fine."
+msgstr ""
+
+#. translators: %s: Word in the link, e.g. alg_apply_coupon.
+#: includes/class-alg-wc-url-coupons-links.php:382
+#, php-format
+msgid "If it still does not work for visitors, set your cache plugin or CDN to skip addresses with %s, or turn on \"Remember visitors on every page\" in the \"General\" settings."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:407
+msgid "there is no published coupon with this code."
+msgstr ""
+
+#. translators: %s: Date.
+#: includes/class-alg-wc-url-coupons-links.php:413
+#, php-format
+msgid "the coupon expired on %s."
+msgstr ""
+
+#. translators: %s: Date.
+#: includes/class-alg-wc-url-coupons-links.php:416
+#, php-format
+msgid "the coupon expires on %s."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:419
+msgid "the coupon is used up, its usage limit is reached."
+msgstr ""
+
+#. translators: %s: Amount.
+#: includes/class-alg-wc-url-coupons-links.php:424
+#, php-format
+msgid "spend at least %s"
+msgstr ""
+
+#. translators: %s: Amount.
+#: includes/class-alg-wc-url-coupons-links.php:428
+#, php-format
+msgid "spend no more than %s"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:431
+msgid "have a product in the cart that the coupon is for"
+msgstr ""
+
+#. translators: %s: List of conditions.
+#: includes/class-alg-wc-url-coupons-links.php:435
+#, php-format
+msgid "customers must %s."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:437
+msgid "a customer with an empty cart sees an error, and the coupon is not saved. Turn on \"Coupon waits for the cart\" in the \"General\" settings."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:441
+msgid "the coupon is only for some email addresses. It is checked at the checkout."
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:478
+msgid "Link that applies this coupon"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:485
+msgid "Open another page with the link, write a message for it, or check it"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons-links.php:528
+msgid "Copy link"
+msgstr ""
+
+#: includes/class-alg-wc-url-coupons.php:155
+#: includes/settings/class-alg-wc-settings-url-coupons.php:123
 msgid "Coupons & Add to Cart by URL"
 msgstr ""
 
-#: includes/class-alg-wc-url-coupons.php:209
+#: includes/class-alg-wc-url-coupons.php:221
 msgid "Go Pro"
 msgstr ""
 
-#. translators: %s is replaced with the field label that will be added.
-#: includes/pro/class-alg-wc-url-coupons-pro.php:148
-#: includes/pro/class-alg-wc-url-coupons-pro.php:162
-#: includes/settings/class-alg-wc-settings-url-coupons.php:27
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:64
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:290
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:72
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:94
+msgid "One of your WooCommerce coupons. For several coupons, put commas between the codes. Leave empty for a link that only adds products."
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:110
+msgid "Add a product"
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:111
+msgid "They are put in the cart when the link is opened. If a product has options, choose a variation here, or the customer is sent to the product page to choose."
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:114
+msgid "Search for a product&hellip;"
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:115
+msgid "Quantity"
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:116
+msgid "Remove"
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:122
+msgid "Products in the cart already"
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:125
+msgid "Keep them"
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:126
+msgid "Remove them"
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:128
+msgid "Only for links with products."
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:139
+msgid "Optional: source, medium and campaign (utm tags). WooCommerce and Google Analytics show them with your orders."
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:155
+msgid "QR code of the link"
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:156
+msgid "Download the QR code"
+msgstr ""
+
+#. translators: %d: Product ID.
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:209
+#, php-format
+msgid "There is no published product with the ID %d."
+msgstr ""
+
+#. translators: %s: Product name.
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:215
+#, php-format
+msgid "%s has options: the customer is sent to the product page to choose."
+msgstr ""
+
+#. translators: %s: Product name.
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:218
+#, php-format
+msgid "%s can not be bought, for example because it has no price."
+msgstr ""
+
+#. translators: %s: Product name.
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:221
+#, php-format
+msgid "%s does not have enough stock."
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:268
+msgid "Results"
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:270
+msgid "No clicks yet. As soon as a customer opens a coupon link, you see the clicks, orders and sales here. Your own clicks are not counted."
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:272
+msgid "Coupon links with the most clicks. Orders count when they are paid, refunds are taken off. Bots and your own clicks are not counted."
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:276
+msgid "Coupon"
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:277
+msgid "Clicks"
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:278
+msgid "Orders"
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:279
+msgid "Sales"
+msgstr ""
+
+#. translators: %1$s: Number of clicks, e.g. "5 clicks", %2$s: Number of orders, e.g. "2 orders", %3$s: Sales.
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:314
+#, php-format
+msgid "%1$s, %2$s, %3$s"
+msgstr ""
+
+#. translators: %s: Number of clicks.
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:316
+#, php-format
+msgid "%s click"
+msgid_plural "%s clicks"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Number of orders.
+#: includes/pro/class-alg-wc-url-coupons-pro-links.php:318
+#, php-format
+msgid "%s order"
+msgid_plural "%s orders"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro-products.php:131
+msgid "The products of this link are no longer available."
+msgstr ""
+
+#. translators: %s: Product name.
+#: includes/pro/class-alg-wc-url-coupons-pro-products.php:219
+#, php-format
+msgid "Please choose the options of \"%s\" and add it to your cart."
+msgstr ""
+
+#: includes/pro/class-alg-wc-url-coupons-pro.php:274
+#: includes/pro/class-alg-wc-url-coupons-pro.php:288
+#: includes/settings/class-alg-wc-settings-url-coupons.php:38
 msgid "URL Coupons"
 msgstr ""
 
-#. translators: %1$s is the key name (e.g. add-to-cart), %2$s is the option path where it applies.
-#: includes/pro/class-alg-wc-url-coupons-pro.php:148
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:60
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:262
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:290
+#: includes/pro/class-alg-wc-url-coupons-pro.php:274
 msgid "Redirect URL"
 msgstr ""
 
 #. translators: %s is replaced with the plugin name.
-#: includes/pro/class-alg-wc-url-coupons-pro.php:151
-#: includes/pro/class-alg-wc-url-coupons-pro.php:164
+#: includes/pro/class-alg-wc-url-coupons-pro.php:277
+#: includes/pro/class-alg-wc-url-coupons-pro.php:290
+#, php-format
 msgid "For the \"%s\" plugin."
 msgstr ""
 
 #. translators: %s is replaced with the plugin name.
-#: includes/pro/class-alg-wc-url-coupons-pro.php:151
-#: includes/pro/class-alg-wc-url-coupons-pro.php:164
+#: includes/pro/class-alg-wc-url-coupons-pro.php:277
+#: includes/pro/class-alg-wc-url-coupons-pro.php:290
 msgid "URL Coupons for WooCommerce"
 msgstr ""
 
-#. translators: %s is replaced with the field label that will be added.
-#: includes/pro/class-alg-wc-url-coupons-pro.php:162
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:72
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:123
+#: includes/pro/class-alg-wc-url-coupons-pro.php:288
 msgid "Notice"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-url-coupons.php:62
+#. translators: %s: Version number.
+#: includes/settings/class-alg-wc-settings-url-coupons.php:127
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-url-coupons.php:132
+msgid "Documentation"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-url-coupons.php:133
+msgid "Support"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-url-coupons.php:136
+msgid "Settings sections"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-url-coupons.php:275
+msgid "Products and quantities in the link, with or without a coupon"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-url-coupons.php:276
+msgid "Several coupons in one link"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-url-coupons.php:277
+msgid "Send customers to the cart, the checkout or any page"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-url-coupons.php:278
+msgid "Your own message, also per coupon"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-url-coupons.php:279
+msgid "QR code and campaign tags"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-url-coupons.php:280
+msgid "Clicks, orders and sales of each coupon link"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-url-coupons.php:283
+msgid "Do more with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-url-coupons.php:285
+msgid "Get the Pro version"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-url-coupons.php:306
 msgid "Reset Settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-url-coupons.php:67
+#: includes/settings/class-alg-wc-settings-url-coupons.php:311
 msgid "Reset section settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-url-coupons.php:68
+#: includes/settings/class-alg-wc-settings-url-coupons.php:312
 msgid "Reset"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-url-coupons.php:69
+#: includes/settings/class-alg-wc-settings-url-coupons.php:313
 msgid "Check the box and save changes to reset."
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-url-coupons.php:97
-#: includes/settings/class-alg-wc-settings-url-coupons.php:112
+#: includes/settings/class-alg-wc-settings-url-coupons.php:346
+#: includes/settings/class-alg-wc-settings-url-coupons.php:361
 msgid "Your settings have been reset."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:27
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:44
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:31
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:48
 msgid "Advanced"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:49
-msgid "Save on empty cart"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:53
+msgid "Emptied carts"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:50
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:58
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:69
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:111
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:287
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:71
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:90
-msgid "Enable"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:54
+msgid "Keep the coupons when the cart is emptied"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:51
-msgid "Save coupons when cart is emptied. Coupons will be reapplied when some product is added to the cart."
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:55
+msgid "They are applied again when the customer adds a product."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:57
-msgid "Remove \"add to cart\" key"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:62
+msgid "But not after an order"
 msgstr ""
 
-#. translators: %1$s is the key name (e.g. add-to-cart), %2$s is the option path where it applies.
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:60
-msgid "Will remove %1$s key on \"%2$s\" option."
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:63
+msgid "Recommended. Otherwise the customer gets the same discount on the next order too."
 msgstr ""
 
-#. translators: %1$s is the key name (e.g. add-to-cart), %2$s is the option path where it applies.
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:60
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:270
-msgid "No redirect"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:70
+msgid "Clean address"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:68
-msgid "Force coupon redirect"
+#. translators: %s: Part of the link.
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:72
+#, php-format
+msgid "Remove %s from the address after the link is opened"
 msgstr ""
 
-#. translators: %s is replaced with the action name (e.g. add-to-cart).
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:71
-msgid "Force coupon redirect after %s action."
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:78
-msgid "WP Rocket"
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:78
-msgid "Disable empty cart caching"
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:79
-msgid "Disable"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:73
+msgid "If the customer reloads the page, the product is not added again."
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:80
-msgid "Check this if you have \"WP Rocket\" plugin installed, and having issues with cart being empty after you apply URL coupon and add a product."
+msgid "Links that also add a product"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:86
-msgid "Payment request buttons: Apply coupons on single product pages"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:81
+msgid "Stay on the page of the link, also if WooCommerce or another plugin wants to open the cart"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:87
-msgid "WooCommerce Stripe Gateway"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:82
+msgid "The coupon is applied in both cases."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:94
-msgid "WooCommerce Payments"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:88
+msgid "WP Rocket"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:101
-msgid "Javascript reload"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:89
+msgid "Do not cache the empty cart"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:102
-msgid "Reloads the page via javascript when the coupon is detected from the URL"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:90
+msgid "Turn it on if you use WP Rocket and the cart looks empty after a customer opens a link and adds a product."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:103
-msgid "Enable if the coupon is not being applied without products in cart."
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:96
+msgid "Apple Pay and Google Pay on product pages"
 msgstr ""
 
-#. translators: %1$s is the data storage type option, %2$s is the expected value (Cookie), %3$s is the cookie name.
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:105
-msgid "Make sure that %1$s is set as %2$s so the %3$s cookie can be created."
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:97
+msgid "Show the price with the coupon: WooCommerce Stripe Gateway"
 msgstr ""
 
-#. translators: %1$s is the data storage type option, %2$s is the expected value (Cookie), %3$s is the cookie name.
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:105
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:152
-msgid "Data storage type"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:104
+msgid "Show the price with the coupon: WooPayments"
 msgstr ""
 
-#. translators: %1$s is the data storage type option, %2$s is the expected value (Cookie), %3$s is the cookie name.
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:105
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:160
-msgid "Cookie"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:111
+msgid "Reload the page"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:119
-msgid "Main hook"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:112
+msgid "Reload the page once in the browser when it has a coupon in the address"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:113
+msgid "For stores where a cache or CDN swallows the coupon. Works best with \"Remember coupons in\" set to \"Cookie\"."
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:120
-msgid "The main hook used to detect and handle the coupon via URL."
+msgid "Results of links"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:125
-msgid "Hook"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:121
+msgid "Count the clicks, orders and sales of coupon links"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:122
+msgid "Only numbers are saved, nothing about the visitors."
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:133
-msgid "Hook priority"
+msgid "For Developers: When the Link Is Read"
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:134
-msgid "Priority for the main plugin hook."
+msgid "Change this only if another plugin gets in the way."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:135
-msgid "Leave empty for the default priority."
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:139
+msgid "Hook"
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:147
-msgid "Data management"
+msgid "Priority"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:153
-msgid "The way the data from the plugin will be stored/retrieved."
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:148
+msgid "Leave empty for the default priority."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:159
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:93
-msgid "Session"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:158
+msgid "Memory"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:163
+msgid "Remember coupons in"
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:164
+msgid "The cookie helps on stores with a strong page cache."
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:170
+msgid "WooCommerce session"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:171
+msgid "Cookie"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:175
 msgid "Extra cookie"
 msgstr ""
 
-#. translators: %s is replaced with the cookie name.
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:166
-msgid "Set %s cookie when URL coupon has been applied"
+#. translators: %s: Cookie name.
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:177
+#, php-format
+msgid "Set the cookie %s when a coupon link is opened"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:172
-msgid "Cookie expiration"
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:178
+msgid "For cache plugins that can skip visitors with a cookie."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:173
-msgid "The time the cookie expires."
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:184
+msgid "Cookies last"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:174
-msgid "In seconds."
+#: includes/settings/class-alg-wc-url-coupons-settings-advanced.php:185
+msgid "Seconds. 1209600 is 14 days, also used if the field is empty."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:27
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:31
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:64
 msgid "General"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:59
-msgid "URL Coupons Options"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:48
+msgid "Coupon Links"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:65
-msgid "Enable plugin"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:53
+msgid "Coupon links"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:54
+msgid "Turn on"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:69
+msgid "Word in the link"
+msgstr ""
+
+#. translators: %s: Example link.
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:71
+#, php-format
+msgid "Links look like this: %s"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:72
+msgid "If you change it, links that you already sent stop working. No other plugin may use the same word."
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-general.php:78
-msgid "General Options"
+msgid "Visitors"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:83
-msgid "URL coupons key"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:79
+msgid "Remember visitors who are not logged in when they open a coupon link"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:84
-msgid "URL key. If you change this, make sure it's unique and is not used anywhere on your site (e.g. by another plugin)."
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:80
+msgid "Leave it on, or the coupon gets lost for guests."
 msgstr ""
 
-#. translators: %s is replaced with an example URL showing how to apply a coupon via URL.
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:86
-msgid "Your customers can apply shop's standard coupons by visiting URL. E.g.: %s."
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:87
+msgid "Remember visitors on every page"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:94
-msgid "Force session start when a URL with the coupon key is accessed"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:88
+msgid "Only if guests still lose the coupon, for example because of a page cache. Pages can get a bit slower."
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-general.php:95
-msgid "Enable this if URL coupons are not being applied to the guests (i.e. not logged users)."
+msgid "Products of the coupon"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:102
-msgid "Force session start earlier and everywhere"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:96
+msgid "Add the products of the coupon to the cart"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:103
-msgid "Enable this if URL coupons are still not being applied to the guests users, most probably on cached sites."
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:97
+msgid "For coupons of the type \"Fixed product discount\". If a product has options, the customer goes to its page to choose them."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:110
-msgid "Add products to cart"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:105
+msgid "Empty the cart first"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:112
-msgid "Automatically adds coupon's products to the cart for \"Fixed product discount\" type coupons."
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:106
+msgid "Only if the coupon is valid and has products."
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:118
+msgid "Coupon Waits for the Cart"
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-general.php:123
-msgid "Empty cart"
+msgid "Coupon waits for the cart"
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-general.php:124
-msgid "Clear the cart before adding the coupon's products."
+msgid "Keep the coupon until it can be used"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:125
+msgid "For customers who open the link with an empty cart and shop later."
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:131
+msgid "When to apply it"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:132
+msgid "As soon as the cart meets the conditions of the coupon"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:133
+msgid "Recommended. The coupon is applied at once if it fits the cart. If not, it waits for the right products or the minimum spend. The next two options are then not used."
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-general.php:139
-msgid "Delay Coupon Options"
+msgid "If the cart has products already"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:144
-msgid "Delay coupon"
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:145
-msgid "Enable section"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:140
+msgid "What to do if there are products in the cart when the link is opened."
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-general.php:146
-msgid "Delay applying the coupon until some product is added to the cart."
+msgid "Wait for the next product"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:147
+msgid "Apply the coupon at once"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:148
+msgid "Apply at once if the right product is in the cart (\"Fixed product discount\" coupons)"
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-general.php:152
-msgid "Delay on non-empty cart"
+msgid "Right product only"
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-general.php:153
-msgid "What to do if there are already products in cart when applying coupon."
+msgid "Wait until a product is added that the coupon is for"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:159
-msgid "Yes"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:154
+msgid "For coupons of the type \"Fixed product discount\"."
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-general.php:160
-msgid "No"
+msgid "Message: coupon is saved"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:161
-msgid "No, if there is correct product already in the cart (for \"Fixed product discount\" type coupons)"
+#. translators: %s: Placeholder.
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:162
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:171
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:181
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:190
+#, php-format
+msgid "Leave empty for no message. You can use %s."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:165
-msgid "Check product"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:169
+msgid "Message: coupon waits for the conditions"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:166
-msgid "For \"Fixed product discount\" type coupons - additionally check if correct product is added to the cart (i.e. if coupon is valid for product)."
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:179
+msgid "Message: coupon is in the cart already"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:172
-msgid "Success notice"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:188
+msgid "Message: no such coupon"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:173
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:184
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:195
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:62
-msgid "Ignored if empty."
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:202
+msgid "Coupon Field"
 msgstr ""
 
-#. translators: %s is replaced with available placeholder names.
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:175
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:186
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:197
-msgid "Available placeholder(s): %s."
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:203
+msgid "Hide the field where customers type a coupon code, so they do not leave to look for one."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:182
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:193
-msgid "Error notice"
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:183
-msgid "Coupon already applied"
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:194
-msgid "Coupon does not exist"
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:212
-msgid "Hide Coupon Options"
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:217
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:208
 msgid "Cart page"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:218
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:226
-msgid "Hide"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:209
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:216
+msgid "Hide the coupon field"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:219
-msgid "Enable this if you want to hide standard coupon input field on the cart page."
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:225
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:215
 msgid "Checkout page"
 msgstr ""
 
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:222
+msgid "When to hide it"
+msgstr ""
+
 #: includes/settings/class-alg-wc-url-coupons-settings-general.php:227
-msgid "Enable this if you want to hide standard coupon input field on the checkout page."
+msgid "Only if a coupon came from a link"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:233
-msgid "Hide condition"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:228
+msgid "Always"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:234
-msgid "Select a hide condition for the coupon input field"
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:235
-msgid "Select \"Hide if coupon applied via URL\" if you want to hide the standard coupon input field if a coupon is applied via URL, select \"Always hide\" if you want to always hide the standard coupon input field."
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:240
-msgid "Hide if coupon applied via URL"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:236
+msgid "Page After the Link"
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-general.php:241
-msgid "Always hide"
+msgid "Send customers to"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:254
-msgid "Redirect Options"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:242
+msgid "After the coupon is applied."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:263
-msgid "Redirect when coupon code is successfully applied."
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:248
+msgid "Stay on the page of the link"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:264
-msgid "Possible values: No redirect; redirect to cart; redirect to checkout; redirect to custom local URL."
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:251
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:256
+msgid "Another address"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:271
-msgid "Redirect to cart"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:257
+msgid "For example, /summer-sale/ or a full address. If it is empty, customers stay on the page of the link."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:272
-msgid "Redirect to checkout"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:266
+msgid "Address per coupon"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:273
-msgid "Redirect to custom local URL"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:267
+msgid "Add an address field to every coupon"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:278
-msgid "Custom local URL"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:268
+msgid "The address of the coupon is used first."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:286
-msgid "Redirect URL per coupon"
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:279
+msgid "Messages Do Not Show?"
 msgstr ""
 
-#. translators: %s is replaced with the field label that will be added.
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:289
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:71
-msgid "Will add \"%s\" field to each coupon admin edit page."
+#. translators: %s: Shortcode.
+#: includes/settings/class-alg-wc-url-coupons-settings-general.php:281
+#, php-format
+msgid "Some pages, for example landing pages of page builders, do not show WooCommerce messages. Put %s on the page. It prints all WooCommerce messages, not only ours."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:304
-msgid "Notes"
+#: includes/settings/class-alg-wc-url-coupons-settings-links.php:33
+msgid "Links"
 msgstr ""
 
-#. translators: %s is replaced with the shortcode name.
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:305
-msgid "If you are using URL to a page where no WooCommerce notices are displayed, try adding our %s shortcode to the content."
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-general.php:307
-msgid "Please note that this shortcode will print all WooCommerce notices (i.e. not only from our plugin, or notices related to the coupons)."
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:27
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:31
 msgid "Notices"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:43
-msgid "Notice Options"
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:51
-msgid "Delay notice"
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:52
-msgid "Delay"
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:48
+msgid "Messages"
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-notices.php:53
-msgid "Delay the \"Coupon code applied successfully\" notice if the cart is empty when applying a URL coupon."
+msgid "Empty cart"
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-notices.php:54
-msgid "Notice will be delayed until there is at least one product in the cart."
+msgid "Show the message later, when there is a product in the cart"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:60
-msgid "Custom notice"
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:55
+msgid "It is about the WooCommerce message \"Coupon code applied successfully.\""
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-notices.php:61
-msgid "Custom notice to be displayed when coupon code is successfully applied."
+msgid "Your own message"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:62
+msgid "Shown when a link applies a coupon. Leave empty for no message."
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-notices.php:70
-msgid "Notice per coupon"
+msgid "Message per coupon"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:71
+msgid "Add a message field to every coupon"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:79
+msgid "Show it instead of your own message above"
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-notices.php:80
-msgid "Override global notice"
+msgid "If it is off, customers see both."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:81
-msgid "This will remove the global \"Custom notice\" notice, in case if there are any \"per coupon\" notices to display."
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:88
+msgid "WooCommerce message"
 msgstr ""
 
 #: includes/settings/class-alg-wc-url-coupons-settings-notices.php:89
-msgid "Override default notice"
+msgid "Replace it with your message"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:91
-msgid "This will remove the default \"Coupon code applied successfully\" notice, in case if there are any custom notices to display."
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:90
+msgid "Only for coupons that come from a link. Coupons that customers type themselves keep the WooCommerce message."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:98
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:115
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:131
-msgid "Notice method"
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:97
+msgid "If there are several messages"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:99
-msgid "Possible values: \"Add\" or \"Append\"."
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:103
+msgid "Show each one separately"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:100
-msgid "This makes a difference only if you have multiple notices displayed: \"Add\" option will add it as a new notice (i.e. will display it as a multiple notices), while \"Append\" option will merge it with the existing notice, for example, with the default \"Coupon was successfully applied\" notice (i.e. will display it as a single notice)."
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:104
+msgid "Join them in one message"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:106
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:115
-msgid "Add"
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:109
+msgid "Look of the message"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:107
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:131
-msgid "Append"
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:110
+msgid "For separate messages."
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:112
-msgid "Notice type"
-msgstr ""
-
-#. translators: %1$s is the option name (Notice method), %2$s is the required value (Add).
-#. translators: %1$s is the option name (Notice method), %2$s is the required value (Append).
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:114
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:130
-msgid "Ignored, unless \"%1$s\" option is set to \"%2$s\"."
-msgstr ""
-
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:121
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:116
 msgid "Success"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:122
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:117
 msgid "Error"
 msgstr ""
 
-#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:128
-msgid "Notice glue"
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:118
+msgid "Information"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:123
+msgid "Between the messages"
+msgstr ""
+
+#: includes/settings/class-alg-wc-url-coupons-settings-notices.php:124
+msgid "For joined messages. HTML is allowed, for example <br> for a new line."
 msgstr ""

@@ -7,11 +7,16 @@
     {
       "type": "vcs",
       "url": "https://github.com/wpcodefactory/wpfactory-admin-menu"
+    },
+    {
+      "type": "vcs",
+      "url": "https://github.com/wpcodefactory/wpfactory-ai"
     }
   ],
   "require": {
     "wpfactory/wpfactory-cross-selling": "*",
-    "wpfactory/wpfactory-admin-menu": "*"
+    "wpfactory/wpfactory-admin-menu": "*",
+    "wpfactory/wpfactory-ai": "^1.8"
   },
   "require-dev": {
     "squizlabs/php_codesniffer": "^3.7.1",
@@ -26,6 +31,8 @@
     "preferred-install": "dist",
     "allow-plugins": {
       "dealerdirect/phpcodesniffer-composer-installer": true
-    }
+    },
+    "autoloader-suffix": "WPFactoryCouponsByUrl",
+    "platform-check": false
   }
 }

@@ -2,7 +2,7 @@
 /**
  * URL Coupons for WooCommerce - Main Class
  *
- * @version 1.7.9
+ * @version 1.9.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -22,6 +22,15 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons' ) ) :
 		 * @var null
 		 */
 		public $core = null;
+
+		/**
+		 * AI.
+		 *
+		 * @since 1.9.0
+		 *
+		 * @var Alg_WC_URL_Coupons_AI
+		 */
+		public $ai = null;
 
 		/**
 		 * Plugin version.
@@ -128,7 +137,7 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons' ) ) :
 		/**
 		 * move_wc_settings_tab_to_wpfactory_submenu.
 		 *
-		 * @version 1.7.9
+		 * @version 1.9.0
 		 * @since   1.7.6
 		 *
 		 * @return void
@@ -144,11 +153,10 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons' ) ) :
 					'wc_settings_tab_id' => 'alg_wc_url_coupons',
 					'menu_title'         => __( 'Coupons by URL', 'url-coupons-for-woocommerce-by-algoritmika' ),
 					'page_title'         => __( 'Coupons & Add to Cart by URL', 'url-coupons-for-woocommerce-by-algoritmika' ),
-					'plugin_icon' => array(
-						'get_url_method'    => 'wporg_plugins_api',
-						'wporg_plugin_slug' => 'url-coupons-for-woocommerce-by-algoritmika',
-						'style'             => 'margin-left:-4px',
-					)
+					'plugin_icon'        => array(
+						'get_url_method' => 'manual',
+						'url'            => $this->plugin_url() . '/assets/images/icon.svg',
+					),
 				)
 			);
 		}
@@ -166,12 +174,16 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons' ) ) :
 		/**
 		 * Include required core files used in admin and on the frontend.
 		 *
-		 * @version 1.6.4
+		 * @version 1.9.0
 		 * @since   1.0.0
 		 */
 		function includes() {
 			require_once 'alg-wc-url-coupons-functions.php';
 			$this->core = require_once 'class-alg-wc-url-coupons-core.php';
+			$this->ai   = require_once 'class-alg-wc-url-coupons-ai.php';
+			if ( is_admin() ) {
+				require_once 'class-alg-wc-url-coupons-links.php';
+			}
 		}
 
 		/**
@@ -225,11 +237,49 @@ if ( ! class_exists( 'Alg_WC_URL_Coupons' ) ) :
 		/**
 		 * version_updated.
 		 *
-		 * @version 1.1.0
+		 * @version 1.9.0
 		 * @since   1.1.0
 		 */
 		function version_updated() {
+			if ( ! $this->has_options() ) {
+				// New install. Stores that use the plugin already keep the way it works.
+				update_option( 'alg_wc_url_coupons_recommended', 'yes' );
+				$this->set_recommended_options( '' );
+				$this->set_recommended_options( 'advanced' );
+			}
 			update_option( 'alg_wc_url_coupons_version', $this->version );
+		}
+
+		/**
+		 * Is there any option saved by the plugin?
+		 *
+		 * @version 1.9.0
+		 * @since   1.9.0
+		 *
+		 * @return bool
+		 */
+		function has_options() {
+			global $wpdb;
+			return (bool) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$wpdb->prepare( "SELECT option_id FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 1", $wpdb->esc_like( 'alg_wc_url_coupons_' ) . '%' )
+			);
+		}
+
+		/**
+		 * Set recommended options, for stores that started with version 1.9.0 or later.
+		 *
+		 * @version 1.9.0
+		 * @since   1.9.0
+		 *
+		 * @param string $section Settings section.
+		 */
+		function set_recommended_options( $section ) {
+			if ( '' === $section ) {
+				update_option( 'alg_wc_url_coupons_delay_coupon', 'yes' );
+				update_option( 'alg_wc_url_coupons_delay_coupon_until_valid', 'yes' );
+			} elseif ( 'advanced' === $section ) {
+				update_option( 'alg_wc_url_coupons_save_empty_cart_skip_orders', 'yes' );
+			}
 		}
 
 		/**

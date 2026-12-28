@@ -1,0 +1,84 @@
+/**
+ * URL Coupons for WooCommerce - Links: "Links" settings section, coupon screen and coupon list
+ *
+ * @version 1.9.0
+ * @since   1.9.0
+ *
+ * @author  WPFactory
+ */
+
+.alg-wc-uc-copy-row {
+	display: flex;
+	gap: 8px;
+	max-width: 640px;
+}
+
+.alg-wc-uc-copy-row input[type="text"] {
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+}
+
+.alg-wc-uc-copy-row .button {
+	flex: none;
+	margin: 0;
+}
+
+/* Coupon screen. */
+#woocommerce-coupon-data ul.wc-tabs li.alg_wc_url_coupons_coupon_data a::before {
+	content: "\f103";
+	font-family: dashicons;
+}
+
+.woocommerce_options_panel .alg-wc-uc-coupon {
+	padding: 12px;
+}
+
+.woocommerce_options_panel .alg-wc-uc-coupon label {
+	float: none;
+	display: block;
+	width: auto;
+	margin: 0 0 6px;
+	font-weight: 600;
+}
+
+.woocommerce_options_panel .alg-wc-uc-copy-row input[type="text"] {
+	float: none;
+	width: auto;
+}
+
+.woocommerce_options_panel .alg-wc-uc-coupon p {
+	margin: 8px 0 0;
+	padding: 0 !important;
+}
+
+.woocommerce_options_panel .alg-wc-uc-coupon p:empty {
+	display: none;
+}
+
+/* Coupon list. */
+.wp-list-table .column-alg_wc_url_coupons_link {
+	width: 12%;
+}
+
+.alg-wc-uc-numbers {
+	display: block;
+	margin-top: 4px;
+	color: #646970;
+	font-size: 12px;
+}
+
+@media screen and (max-width: 782px) {
+
+	.alg-wc-uc-copy-row {
+		flex-wrap: wrap;
+	}
+
+	.alg-wc-uc-copy-row input[type="text"] {
+		flex-basis: 100%;
+	}
+
+	.wp-list-table .column-alg_wc_url_coupons_link {
+		width: auto;
+	}
+}

@@ -3,7 +3,7 @@
 Plugin Name: Coupons & Add to Cart by URL Links for WooCommerce
 Plugin URI: https://wpfactory.com/item/url-coupons-woocommerce/
 Description: Let your customers apply standard WooCommerce discount coupons via URL.
-Version: 1.8.5
+Version: 1.9.0
 Author: WPFactory
 Author URI: https://wpfactory.com
 Text Domain: url-coupons-for-woocommerce-by-algoritmika
@@ -32,7 +32,7 @@ if ( 'url-coupons-woocommerce.php' === basename( __FILE__ ) ) {
 	}
 }
 
-defined( 'ALG_WC_URL_COUPONS_VERSION' ) || define( 'ALG_WC_URL_COUPONS_VERSION', '1.8.5' );
+defined( 'ALG_WC_URL_COUPONS_VERSION' ) || define( 'ALG_WC_URL_COUPONS_VERSION', '1.9.0' );
 
 defined( 'ALG_WC_URL_COUPONS_FILE' ) || define( 'ALG_WC_URL_COUPONS_FILE', __FILE__ );
 
@@ -65,7 +65,7 @@ add_action( 'plugins_loaded', function () {
 /**
  * alg_wc_url_coupons_hpos_compatibility.
  *
- * @version 1.6.9
+ * @version 1.9.0
  * @since   1.6.9
  *
  * @return void
@@ -73,6 +73,7 @@ add_action( 'plugins_loaded', function () {
 function alg_wc_url_coupons_hpos_compatibility() {
 	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
 		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
 	}
 }
 add_action( 'before_woocommerce_init', 'alg_wc_url_coupons_hpos_compatibility' );
